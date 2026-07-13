@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-body: var(--font-plus-jakarta);
+  --font-heading: var(--font-space-grotesk);
+  --font-numbers: var(--font-inter);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-dark: var(--dark);
+  --color-light-green: var(--light-green);
+}
+
+:root {
+  --background: #f6faf8;
+  --foreground: #10231d;
+  --primary: #21b57f;
+  --primary-dark: #12845a;
+  --secondary: #74dfc0;
+  --muted: #ebf4ef;
+  --muted-foreground: #516a62;
+  --border: #d4e8df;
+  --dark: #0d1714;
+  --light-green: #eaf8f2;
+}
+
+.dark {
+  --background: #09110f;
+  --foreground: #f2fcf8;
+  --primary: #32d79a;
+  --primary-dark: #25b67f;
+  --secondary: #1f9d75;
+  --muted: #111f1a;
+  --muted-foreground: #9ab7ad;
+  --border: #1e352d;
+  --dark: #07100d;
+  --light-green: #0f1f19;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--primary) 30%, transparent);
+  color: var(--foreground);
+}
+
+.mesh-gradient {
+  background-image:
+    radial-gradient(circle at 12% 18%, color-mix(in oklab, var(--primary) 30%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 88% 24%, color-mix(in oklab, var(--secondary) 35%, transparent) 0%, transparent 44%),
+    radial-gradient(circle at 60% 82%, color-mix(in oklab, var(--primary) 16%, transparent) 0%, transparent 46%);
+}
+
+.gradient-text {
+  background-image: linear-gradient(120deg, var(--primary-dark) 0%, var(--primary) 45%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: color-mix(in oklab, white 74%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+}
+
+.dark .glass {
+  background: color-mix(in oklab, var(--dark) 84%, transparent);
+}
+
+.card-glow {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.card-glow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px color-mix(in oklab, var(--primary) 16%, transparent);
+  border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+}
+
+.glow-primary {
+  box-shadow: 0 28px 70px color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(16px, -12px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-10px, 14px, 0) scale(0.94);
+  }
+}
+
+.animate-blob {
+  animation: blob 10s ease-in-out infinite;
+}
